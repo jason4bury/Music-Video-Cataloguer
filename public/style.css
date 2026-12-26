@@ -3,6 +3,7 @@
   --surface: #1e1b16;
   --surface-raised: #262219;
   --border: #343025;
+  --scrollbar: var(--border);  /* slim scrollbar thumb */
   --text: #f2ece0;
   --text-dim: #a89e8d;
   --text-faint: #6f6659;
@@ -25,6 +26,7 @@
   --surface: #fffcf6;
   --surface-raised: #ede6d8;
   --border: #d6ccb8;
+  --scrollbar: #857a68;  /* slim scrollbar thumb: darker than --border so it shows in the light look */
   --text: #221e17;
   --text-dim: #5a5143;
   --text-faint: #7d7262;
@@ -42,6 +44,7 @@
     --surface: #fffcf6;
     --surface-raised: #ede6d8;
     --border: #d6ccb8;
+    --scrollbar: #857a68;  /* slim scrollbar thumb: darker than --border so it shows in the light look */
     --text: #221e17;
     --text-dim: #5a5143;
     --text-faint: #7d7262;
@@ -57,7 +60,7 @@
 
 * { box-sizing: border-box; }
 /* Slim scrollbars, in the app's own colours. */
-html, * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+html, * { scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
 
 body {
   margin: 0;

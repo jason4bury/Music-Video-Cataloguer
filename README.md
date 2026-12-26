@@ -6,7 +6,7 @@
 
 A self-hosted web app for browsing, tagging and playing your music video collection, run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.05-blue)
+![Version](https://img.shields.io/badge/version-v1.06-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)

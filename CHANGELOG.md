@@ -7,6 +7,12 @@ restarted at v1.00; earlier changes are in [docs/HISTORY-before-1.00.md](docs/HI
 
 ## [Unreleased]
 
+## [1.06] - 2026-12-26
+
+### Fixed
+- The slim scrollbars are now easy to see in the light look (they were very faint). The dark look is
+  unchanged.
+
 ## [1.05] - 2026-12-26
 
 ### Changed
