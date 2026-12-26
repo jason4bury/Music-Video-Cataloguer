@@ -7,6 +7,16 @@ restarted at v1.00; earlier changes are in [docs/HISTORY-before-1.00.md](docs/HI
 
 ## [Unreleased]
 
+## [1.05] - 2026-12-26
+
+### Changed
+- Slimmer scrollbars, in the app's own colours.
+- Uses Node.js 24, the current long-term version (was 22).
+- The app now runs as an ordinary user (`node`, uid 1000) instead of root. When it starts, it
+  makes the data folder belong to that user, so your existing catalogue and thumbnails keep
+  working. To run as your own user instead, set `PUID` and `PGID` in `.env`. If that user can't use the
+  data folder or read your videos, the app runs as root as before and its log says why.
+
 ## [1.04] - 2026-11-26
 
 ### Added

@@ -6,9 +6,9 @@
 
 A self-hosted web app for browsing, tagging and playing your music video collection, run in Docker.
 
-![Version](https://img.shields.io/badge/version-v1.04-blue)
+![Version](https://img.shields.io/badge/version-v1.05-blue)
 ![Platform](https://img.shields.io/badge/platform-Docker-2496ED?logo=docker&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=nodedotjs&logoColor=white)
 ![Licence](https://img.shields.io/badge/licence-MIT-green)
 ![Last commit](https://img.shields.io/github/last-commit/jason4bury/Music-Video-Cataloguer)
 
@@ -50,7 +50,7 @@ Music Video Cataloguer scans a folder of music videos (one subfolder per artist)
   ```
 
   Supported types: `.mp4`, `.m4v`, `.mkv`, `.webm`, `.mov` and `.avi`. Videos in deeper subfolders are not picked up. Browsers play MP4 (H.264) and WebM best; MKV, MOV and AVI depend on the browser and codec.
-- To run without Docker: Node.js 22 or later, and ffmpeg on the PATH
+- To run without Docker: Node.js 24 or later, and ffmpeg on the PATH
 
 ## 📦 Installation
 
@@ -103,12 +103,15 @@ Your music video folder and the port are set in `docker-compose.yml`. The app se
 | `AUTH_PASSWORD` | | Sign-in password, at least 8 characters. Blank generates one on the first start |
 | `SESSION_SECRET` | | Random string of 32+ characters that signs session cookies. Blank generates one and keeps it in the database |
 | `TRUST_PROXY` | | `true` behind a reverse proxy, so the lockout sees real client addresses |
+| `PUID`, `PGID` | | The user and group the app runs as in the container (default 1000, the image's `node` user), such as `1026` and `100` for a Synology user. The app makes its data folder belong to them when it starts; if they can't write to it or read the videos, it runs as root and its log says so |
 
 The account always matches `.env`: change `AUTH_USERNAME` or `AUTH_PASSWORD` and restart the container to change it in the app (everyone is signed out). The app refuses to start with an example password such as `changeme`, and says why in `docker compose logs music-video-cataloguer`.
 
 ### Where data is stored
 
 The database (`catalogue.db`: videos, tags, favourites, watched status, playlists and sessions) and the `thumbnails` folder are in the container's `/data` folder, which is the `music-video-cataloguer-data` Docker volume. To keep them in a folder instead, replace `music-video-cataloguer-data` in that volume line with a path such as `D:/Docker/music-video-cataloguer`. It survives rebuilds and updates. Back it up if you've spent time tagging: it's the only thing that can't be rebuilt from your video files. The app never writes to your video folder.
+
+The app runs as an ordinary user, not root: `node` (uid 1000, gid 1000). When the container starts, it hands the data folder to that user, so a folder made by an older version (which ran as root) keeps working. If that user can't write to the data folder or read the videos, the app runs as root as before and its log says why. To run as your own user instead, for example on a Synology NAS, add `PUID` and `PGID` to `.env` (such as `PUID=1026` and `PGID=100`). Your video folder only needs to be readable by that user.
 
 ### Putting it on the internet
 
@@ -118,7 +121,7 @@ The database (`catalogue.db`: videos, tags, favourites, watched status, playlist
 
 ### Running without Docker
 
-Install Node.js 22+ and ffmpeg, run `npm ci --omit=dev`, set `LIBRARY_PATH` and `DATA_DIR` in `.env` to real folders on that machine, and start it with `npm start` (it reads `.env` itself). It listens on port `3211` unless you set `PORT`.
+Install Node.js 24 or later and ffmpeg, run `npm ci --omit=dev`, set `LIBRARY_PATH` and `DATA_DIR` in `.env` to real folders on that machine, and start it with `npm start` (it reads `.env` itself). It listens on port `3211` unless you set `PORT`.
 
 ### Project layout
 
